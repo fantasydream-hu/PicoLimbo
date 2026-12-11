@@ -157,7 +157,8 @@ fn test_bigtest_struct() {
     }
 
     // When
-    let (name, value) = from_path_struct::<BigTest>(&path).expect("Failed to parse bigtest.nbt");
+    let (name, value) =
+        from_path_struct::<BigTest>(&path, NbtOptions::new()).expect("Failed to parse bigtest.nbt");
 
     // Then
     assert_eq!(name, "Level");
@@ -256,7 +257,7 @@ fn test_player_nan() {
     let (name, value) = from_path(&path).expect("Failed to parse Player-nan-value.dat");
 
     // Then
-    assert!(name.is_empty());
+    assert_eq!(name, "");
 
     let y = value
         .get_compound()
@@ -288,7 +289,7 @@ fn test_hello_world_struct() {
 
     // When
     let bytes = fs::read(&path).expect("Failed to read hello_world.nbt");
-    let (name, hello) = from_slice_struct::<HelloWorld>(&bytes)
+    let (name, hello) = from_slice_struct::<HelloWorld>(&bytes, NbtOptions::new())
         .expect("Failed to parse hello_world.nbt into struct");
 
     // Then
@@ -308,7 +309,7 @@ fn test_nameless_root_hello_world_decode() {
     let (name, value) = from_path_with_options(&path, options).expect("Failed to parse");
 
     // Then
-    assert!(name.is_empty());
+    assert_eq!(name, "");
     assert_eq!(
         value,
         Value::Compound(IndexMap::from([(
@@ -338,7 +339,8 @@ fn test_deserialize_nested_value_struct() {
     ];
 
     // When
-    let (root_name, test) = from_slice_struct::<Test1>(&bytes).expect("Failed to read test data");
+    let (root_name, test) =
+        from_slice_struct::<Test1>(&bytes, NbtOptions::new()).expect("Failed to read test data");
 
     // Then
     assert_eq!(root_name, "");
@@ -365,7 +367,8 @@ fn test_deserialize_struct() {
     ];
 
     // When
-    let (root_name, test) = from_slice_struct::<Test2>(&bytes).expect("Failed to read test data");
+    let (root_name, test) =
+        from_slice_struct::<Test2>(&bytes, NbtOptions::new()).expect("Failed to read test data");
 
     // Then
     assert_eq!(root_name, "");

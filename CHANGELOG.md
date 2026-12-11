@@ -5,6 +5,97 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.16.0+mc26.4] - 2026-12-09
+
+### Added
+
+- Support for Minecraft 26.4
+
+## [1.16.0-alpha.1+mc26.4-rc-2] - 2026-12-07
+
+### Added
+
+- Support for Minecraft 26.4-rc-2
+
+### Fixed
+
+- Building the Java Wrapper on GitHub Runners fails with a 429
+
+## [1.16.0-alpha.1+mc26.4-rc-1] - 2026-12-05
+
+### Added
+
+- Support for Minecraft 26.4-rc-1
+
+### Updated
+
+- Upgraded to Rust 1.100.1
+
+## [v1.15.0+mc26.3] - 2026-10-10
+
+### Added
+
+- Support for Floodgate/EduFloodgate
+
+### Updated
+
+- Upgraded to Rust 1.99.0 and updated dependencies
+
+## [1.14.1+mc26.3] - 2026-09-23
+
+### Fixed
+
+- fix(minimessage): handle closing tags in MiniMessage (#99)
+- fix(chunks): omit legacy skylight outside the overworld (#100)
+- fix(structures): preserve player heads, signs, and block entity data (#96)
+- fix(chunks): only warn when no block mapping exists for version (#101)
+
+## [1.14.0+mc26.3] - 2026-09-18
+
+### Added
+
+- Support for Minecraft 26.3
+
+### Updated
+
+- Upgraded quick-xml to 0.42.0
+
+## [1.14.0-beta.1+mc26.3-pre-2] - 2026-09-05
+
+### Added
+
+- File logging (#53)
+- Schematic support from 1.13.x, 1.14.x, and 1.15.x
+- Support for Minecraft 26.3-pre-2
+- New data generator written in Rust
+
+### Fixed
+
+- Lighting set to full bright for 1.16 and 1.17
+- Invalid palette parsing
+
+### Updated
+
+- Updated to Rust 1.98.1
+- Registries are now saved as NBT binaries instead of JSON files
+- Updated to Velocity 4.1.1
+
+### Removed
+
+- JSON registry files
+- TypeScript data generator
+
+## [1.13.2+mc26.2] - 2026-07-24
+
+### Updated
+
+- Updated Java Wrapper's minimum Java version to 25
+- Updated Java Wrapper's Velocity, Bungeecord, and JNA versions
+
+### Fixed
+
+- GNU/Linux binaries and the Java Wrapper now support glibc 2.28 and newer
+
 ## [1.13.1+mc26.2] - 2026-06-22
 
 ### Fixed
@@ -15,7 +106,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- New `keep_alive_interval_seconds` setting (defaults to 15, matching vanilla) to control how often the server sends `keep_alive` packets (PR #79)
+- New `keep_alive_interval_seconds` setting (defaults to 15, matching vanilla) to control how often the server sends
+  `keep_alive` packets (PR #79)
 - Nix flake (PR #74)
 - Flying speed can be configured (PR #84)
 - Add a new CLI parameter to override port from the configuration file (PR #85)
@@ -26,7 +118,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Updated to Rust 1.96.0 and updated dependencies
 - Moved the `allow_unsupported_versions` setting to `connection` section
-- Switched entity ID to 1 instead of 0 for players which should fix broken firework elytra boosting after changing server (PR #82)
+- Switched entity ID to 1 instead of 0 for players which should fix broken firework elytra boosting after changing
+  server (PR #82)
 
 ### Fixed
 
@@ -101,7 +194,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add skylight and block light calculation for schematics (1.18+)
 - Allow renaming and disabling commands
 - Allow player to toggle fly and change flyspeed
-- Java wrapper to run PicoLimbo as a Velocity plugin, BungeeCord plugin or standalone using the Java runtime
+- Java wrapper to run PicoLimbo as a Velocity plugin, BungeeCord plugin, or standalone using the Java runtime
 
 ### Updated
 
@@ -157,7 +250,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Added support for 1.21.9
-- Player teleportation system when falling below world boundaries with configurable minimum Y position and teleport message
+- Player teleportation system when falling below world boundaries with configurable minimum Y position and teleport
+  message
 - Time configuration for all versions with lock time for 1.21.5+ clients
 - Tab list header/footer (1.8+)
 - Player shows up in the tab list
@@ -191,7 +285,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Major schematic performance optimizations reducing memory, CPU, and network usage for significantly faster schematic loading
+- Major schematic performance optimizations reducing memory, CPU, and network usage for significantly faster schematic
+  loading
 - World height for overworld dimension now fixed at 256 blocks across all versions
 
 ### Removed
@@ -244,7 +339,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- If the game mode is set to `spectator` in the configuration file, players in 1.7.x will spawn in creative instead of survival
+- If the game mode is set to `spectator` in the configuration file, players in 1.7.x will spawn in creative instead of
+  survival
 
 ### Fixed
 
@@ -259,7 +355,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Updated versioning scheme to adhere to [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
-  - We'll start with 1.3.1 as we had 3 versions with minor changes before and this one fixes a compatibility issue with ViaVersion
+    - We'll start with 1.3.1 as we had 3 versions with minor changes before and this one fixes a compatibility issue
+      with ViaVersion
 
 ### Fixed
 
@@ -279,15 +376,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Invalid login start packet between 1.19 and 1.20.1
-- Do not always serialize as dynamic list if possible for >=1.21.5, which could cause incompatibilities with some proxy plugins (e.g. PacketEvents)
+- Do not always serialize as dynamic list if possible for >=1.21.5, which could cause incompatibilities with some proxy
+  plugins (e.g. PacketEvents)
 - UUID is misencoded for <1.7.6 preventing connection to PicoLimbo through Velocity when using 1.7.6 or older clients
 - Invalid string decoding could cause a crash of the server if a player tries to connect with a Unicode username
 - Accept -1 protocol version number during handshake to improve support with ViaVersion
 
 ### Removed
 
-- Removed the build script from pico_limbo binary for faster build times, this removes the detailed version number available when using the help command
-
+- Removed the build script from pico_limbo binary for faster build times, this removes the detailed version number
+  available when using the help command
 
 ## [v1.21.7] - 2025-06-30
 
@@ -325,7 +423,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Improved documentation in the README and CLI help
 - Online player count is now included in the server's status response
 - The Pterodactyl egg file includes additional environment variables to easily configure
-- Docker images and standalone binaries are now available for **Linux/arm64**, in addition to Linux/amd64, Windows, and macOS (M-series Macs)
+- Docker images and standalone binaries are now available for **Linux/arm64**, in addition to Linux/amd64, Windows, and
+  macOS (M-series Macs)
 - The default listening address is now set to 0.0.0.0
 - Improved error logging for clearer diagnostics
 - Direct connection kicks for pre-1.13 clients when modern forwarding is enabled but they attempt to bypass the proxy
